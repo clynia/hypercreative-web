@@ -156,14 +156,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .act:first-child{border-left:0}
   .act:focus-visible{outline:2px solid var(--red);outline-offset:-3px}
   .act::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
-  .act-kicker{display:block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);transition:color .5s var(--ease)}
   .act-title{font-family:var(--f-display);font-weight:400;letter-spacing:-.01em;margin:.75rem 0 0;font-size:clamp(1.45rem,1.9vw,1.8rem);color:var(--ink);transition:font-size .6s var(--ease),margin .6s var(--ease)}
-  .act-desc{color:var(--ink-soft);font-size:1rem;max-width:38ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;margin-top:0;opacity:0;transform:translateY(10px);max-height:0;transition:opacity .55s var(--ease),transform .6s var(--ease),max-height .6s var(--ease),margin .6s var(--ease)}
+  .act-desc{color:var(--ink-soft);font-size:1rem;max-width:52ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;margin-top:0;opacity:0;transform:translateY(10px);max-height:0;transition:opacity .55s var(--ease),transform .6s var(--ease),max-height .6s var(--ease),margin .6s var(--ease)}
   .act.is-active{flex-grow:2.2;background:var(--paper-2)}
   .act.is-active::before{transform:scaleX(1)}
-  .act.is-active .act-kicker{color:var(--red)}
   .act.is-active .act-title{font-size:clamp(1.9rem,3vw,2.7rem);margin-top:.5rem}
-  .act.is-active .act-desc{opacity:1;transform:none;max-height:26rem;margin-top:1.1rem}
+  .act.is-active .act-desc{opacity:1;transform:none;max-height:40rem;margin-top:1.1rem}
   @media(hover:hover){.act:not(.is-active):hover{background:var(--paper-2)}}
   @media(max-width:760px){
     .acts{flex-direction:column}
@@ -196,7 +194,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .reveal{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s),filter 1s var(--ease) var(--d,0s)}
   .reveal.in{opacity:1;transform:none;filter:blur(0)}
   .method-intro{max-width:58ch;color:var(--ink-soft);font-size:clamp(1.02rem,1.4vw,1.15rem);margin-top:1.1rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none;transition:none}.scroll-cue span{animation:none;opacity:.8}.act,.act::before,.act-title,.act-desc,.act-kicker,.law-n::after{transition:none}}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none;transition:none}.scroll-cue span{animation:none;opacity:.8}.act,.act::before,.act-title,.act-desc,.law-n::after{transition:none}}
 
 
 
@@ -312,22 +310,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="band" id="method">
   <h2 class="band-title reveal">The method</h2>
   <p class="lede reveal" style="--d:.06s">A rigid grid becomes a living network. <em>That is the work.</em></p>
-  <p class="method-intro reveal" style="--d:.12s">We train leaders and teams to generate useful ideas on command, when the deadline is real and the rules keep changing. The work runs in three acts: first the individual mind, then the team, then the pressure of a real shoot.</p>
-  <div class="acts reveal" role="group" aria-label="The three acts of the method">
+  <p class="method-intro reveal" style="--d:.12s">We train leaders and teams to generate useful ideas on command, when the deadline is real and the rules keep changing. The work has two parts, always in this order: first inside, then outside. Inside is the mind of each person. Outside is the team, all the way to the shoot, with a real problem on the table and the clock against you.</p>
+  <div class="acts reveal" role="group" aria-label="The two parts of the method">
     <button class="act is-active" type="button" aria-expanded="true">
-      <span class="act-kicker">Act I</span>
-      <h3 class="act-title">The mind</h3>
-      <p class="act-desc">We train each person to think like a creative professional: to focus on command, capture raw material everywhere, connect ideas that do not belong together, and reframe a problem until a better answer shows up. Eleven habits that turn creativity from a mood you wait for into a muscle you control. It is usually the person most sure they are not creative who gains the most.</p>
+      <h3 class="act-title">Part one. Inside you</h3>
+      <p class="act-desc">We train the hypercreative mind of each person: eleven habits in three blocks (feed, sharpen, protect) that turn creativity from a mood you wait for into a muscle you control. Then the engine that keeps them running (your sleep, your load and your recovery), who gets the final say when you doubt yourself, and nine profiles to see yourself in. It is usually the person most sure they are not creative who gains the most.</p>
     </button>
     <button class="act" type="button" aria-expanded="false">
-      <span class="act-kicker">Act II</span>
-      <h3 class="act-title">The team</h3>
-      <p class="act-desc">Three brilliant people are not a creative team, they are three soloists. We turn a group of talents into one instrument, with a shared language, clear roles, and the safety to say the unfinished idea out loud. The room stops competing to look clever and starts compounding, so the best idea wins no matter who it comes from.</p>
-    </button>
-    <button class="act" type="button" aria-expanded="false">
-      <span class="act-kicker">Act III</span>
-      <h3 class="act-title">The shoot</h3>
-      <p class="act-desc">Theory dies on contact with a deadline. So we put it all to work on a real challenge, with a real deliverable and the rules changing halfway through on purpose. A clock, hard limits, real stakes: a rehearsal for how your business actually operates, and the act where the method proves it holds.</p>
+      <h3 class="act-title">Part two. Outside you</h3>
+      <p class="act-desc">We build the hypercreative team. Three brilliant people in a room add up to three soloists, and often do less together than apart. We turn them into one instrument, with a shared language, clear roles, the safety to say the unfinished idea out loud and a room run with a plan and someone keeping time. Then comes the shoot: a real problem, a deadline and the rules changing halfway through on purpose. The idea leaves the room with a date set to show it to someone outside whose "no" counts.</p>
     </button>
   </div>
 </section>
@@ -392,7 +383,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     rev.forEach(function(e){ if(e.closest('.hero')) requestAnimationFrame(function(){e.classList.add('in')}); else io.observe(e); });
   }
 
-  /* method: three acts, cinematic focus pull */
+  /* method: two parts, cinematic focus pull */
   (function(){
     var acts=[].slice.call(document.querySelectorAll('.acts .act'));
     if(!acts.length) return;

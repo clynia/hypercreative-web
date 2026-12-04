@@ -59,8 +59,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h1 class="t">El briefing cambi&oacute; a mitad.</h1>
 <p class="dek">Error 404. Esta p&aacute;gina se movi&oacute;, cambi&oacute; de nombre o nunca existi&oacute;. As&iacute; que te has quedado mirando una en blanco con el reloj corriendo, que resulta ser <strong>exactamente la situaci&oacute;n para la que entrenamos</strong>. Coge una de estas.</p>
 <nav class="lost" aria-label="P&aacute;ginas sugeridas">
-<a class="lost-link" href="/es/#metodo"><span class="lost-k">El m&eacute;todo</span><span class="lost-d">Tres actos: la mente, el equipo, el rodaje.</span></a>
-<a class="lost-link" href="/es/que-hacemos/"><span class="lost-k">Qu&eacute; hacemos</span><span class="lost-d">Keynotes y programas a medida para directivos y equipos.</span></a>
+<a class="lost-link" href="/es/#metodo"><span class="lost-k">El m&eacute;todo</span><span class="lost-d">Primero dentro, despu&eacute;s fuera: la mente y el equipo.</span></a>
+<a class="lost-link" href="/es/que-hacemos/"><span class="lost-k">Qu&eacute; hacemos</span><span class="lost-d">Conferencias y programas a medida para directivos y equipos.</span></a>
 <a class="lost-link" href="/es/perfil-creativo/"><span class="lost-k">Creative Profile</span><span class="lost-d">Mira en qu&eacute; perfil creativo est&aacute;s ahora mismo.</span></a>
 <a class="lost-link" href="/es/blog/"><span class="lost-k">Blog</span><span class="lost-d">C&oacute;mo se hace de verdad el trabajo &uacute;til y original bajo presi&oacute;n.</span></a>
 </nav>
@@ -69,7 +69,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h1 class="t">The brief changed halfway.</h1>
 <p class="dek">Error 404. This page moved, changed its name or never existed. So you are staring at a blank one with the clock running, which happens to be <strong>the exact situation we train people for</strong>. Take one of these instead.</p>
 <nav class="lost" aria-label="Suggested pages">
-<a class="lost-link" href="/#method"><span class="lost-k">The method</span><span class="lost-d">Three acts: the mind, the team, the shoot.</span></a>
+<a class="lost-link" href="/#method"><span class="lost-k">The method</span><span class="lost-d">First inside, then outside: the mind and the team.</span></a>
 <a class="lost-link" href="/what-we-do/"><span class="lost-k">What we do</span><span class="lost-d">Keynotes and tailor made programs for leadership and teams.</span></a>
 <a class="lost-link" href="/creative-profile/"><span class="lost-k">Creative Profile</span><span class="lost-d">See which creative profile you are in right now.</span></a>
 <a class="lost-link" href="/blog/"><span class="lost-k">Blog</span><span class="lost-d">How useful, original work actually gets made under pressure.</span></a>

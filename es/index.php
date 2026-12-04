@@ -156,14 +156,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .act:first-child{border-left:0}
   .act:focus-visible{outline:2px solid var(--red);outline-offset:-3px}
   .act::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
-  .act-kicker{display:block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);transition:color .5s var(--ease)}
   .act-title{font-family:var(--f-display);font-weight:400;letter-spacing:-.01em;margin:.75rem 0 0;font-size:clamp(1.45rem,1.9vw,1.8rem);color:var(--ink);transition:font-size .6s var(--ease),margin .6s var(--ease)}
-  .act-desc{color:var(--ink-soft);font-size:1rem;max-width:38ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;margin-top:0;opacity:0;transform:translateY(10px);max-height:0;transition:opacity .55s var(--ease),transform .6s var(--ease),max-height .6s var(--ease),margin .6s var(--ease)}
+  .act-desc{color:var(--ink-soft);font-size:1rem;max-width:52ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;margin-top:0;opacity:0;transform:translateY(10px);max-height:0;transition:opacity .55s var(--ease),transform .6s var(--ease),max-height .6s var(--ease),margin .6s var(--ease)}
   .act.is-active{flex-grow:2.2;background:var(--paper-2)}
   .act.is-active::before{transform:scaleX(1)}
-  .act.is-active .act-kicker{color:var(--red)}
   .act.is-active .act-title{font-size:clamp(1.9rem,3vw,2.7rem);margin-top:.5rem}
-  .act.is-active .act-desc{opacity:1;transform:none;max-height:26rem;margin-top:1.1rem}
+  .act.is-active .act-desc{opacity:1;transform:none;max-height:40rem;margin-top:1.1rem}
   @media(hover:hover){.act:not(.is-active):hover{background:var(--paper-2)}}
   @media(max-width:760px){
     .acts{flex-direction:column}
@@ -196,7 +194,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .reveal{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s),filter 1s var(--ease) var(--d,0s)}
   .reveal.in{opacity:1;transform:none;filter:blur(0)}
   .method-intro{max-width:58ch;color:var(--ink-soft);font-size:clamp(1.02rem,1.4vw,1.15rem);margin-top:1.1rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none;transition:none}.scroll-cue span{animation:none;opacity:.8}.act,.act::before,.act-title,.act-desc,.act-kicker,.law-n::after{transition:none}}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none;transition:none}.scroll-cue span{animation:none;opacity:.8}.act,.act::before,.act-title,.act-desc,.law-n::after{transition:none}}
 
 
 
@@ -312,22 +310,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="band" id="metodo">
   <h2 class="band-title reveal">El método</h2>
   <p class="lede reveal" style="--d:.06s">Una cuadrícula rígida se convierte en una red viva. <em>Ese es el trabajo.</em></p>
-  <p class="method-intro reveal" style="--d:.12s">Entrenamos a directivos y equipos para producir ideas útiles cuando se les pide, con un plazo real y las reglas cambiando por el camino. El trabajo se reparte en tres actos: primero la mente de cada uno, después el equipo, y al final la presión de un rodaje de verdad.</p>
-  <div class="acts reveal" role="group" aria-label="Los tres actos del método">
+  <p class="method-intro reveal" style="--d:.12s">Entrenamos a directivos y equipos para producir ideas útiles cuando se les pide, con un plazo real y las reglas cambiando por el camino. El trabajo tiene dos partes, siempre en este orden: primero dentro, después fuera. Dentro está la mente de cada uno. Fuera está el equipo, hasta llegar al rodaje, con un problema real encima de la mesa y el reloj en contra.</p>
+  <div class="acts reveal" role="group" aria-label="Las dos partes del método">
     <button class="act is-active" type="button" aria-expanded="true">
-      <span class="act-kicker">Acto Uno</span>
-      <h3 class="act-title">La mente</h3>
-      <p class="act-desc">Entrenamos a cada persona para pensar como un profesional de la creatividad: concentrarse cuando hace falta, capturar materia prima en cualquier sitio, conectar ideas que no tenían por qué encontrarse y cambiar la pregunta hasta que aparece una respuesta mejor. Once hábitos que convierten la creatividad en un músculo que controlas, en vez de un estado de ánimo que esperas. Casi siempre, quien más gana es el que llegó convencido de que no era creativo.</p>
+      <h3 class="act-title">Primera parte. Dentro de ti</h3>
+      <p class="act-desc">Entrenamos la mente hipercreativa de cada persona: once hábitos en tres bloques (alimenta, afila, protege) que convierten la creatividad en un músculo que controlas, en vez de un estado de ánimo que esperas. Después, el motor que los sostiene (tu sueño, tu carga y tu recuperación), quién decide cuando dudas y nueve perfiles para reconocerte. Casi siempre, quien más gana es el que llegó convencido de que no era creativo.</p>
     </button>
     <button class="act" type="button" aria-expanded="false">
-      <span class="act-kicker">Acto Dos</span>
-      <h3 class="act-title">El equipo</h3>
-      <p class="act-desc">Tres personas brillantes no son un equipo creativo: son tres solistas. Convertimos un grupo de talentos en un solo instrumento, con un lenguaje común, roles claros y la seguridad suficiente para decir en voz alta la idea a medio hacer. La sala deja de competir por parecer lista y empieza a sumar, así que gana la mejor idea venga de quien venga.</p>
-    </button>
-    <button class="act" type="button" aria-expanded="false">
-      <span class="act-kicker">Acto Tres</span>
-      <h3 class="act-title">El rodaje</h3>
-      <p class="act-desc">La teoría se muere en cuanto choca con un plazo. Así que lo ponemos todo a trabajar sobre un reto real, con un entregable real y las reglas cambiando a mitad de camino a propósito. Un reloj, límites estrictos y algo en juego: un ensayo de cómo funciona de verdad tu negocio, y el acto donde el método demuestra que aguanta.</p>
+      <h3 class="act-title">Segunda parte. Fuera de ti</h3>
+      <p class="act-desc">Construimos el equipo hipercreativo. Tres personas brillantes en una sala suman tres solistas, y muchas veces rinden menos juntas que por separado. Las convertimos en un solo instrumento, con un lenguaje común, roles claros, la seguridad suficiente para decir en voz alta la idea a medio hacer y una sala dirigida con un plan y alguien al mando del tiempo. Después llega el rodaje: un problema real, un plazo y las reglas cambiando a mitad de camino a propósito. La idea sale de la sala con una cita para enseñársela a alguien de fuera cuyo "no" cuenta.</p>
     </button>
   </div>
 </section>
@@ -392,7 +383,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     rev.forEach(function(e){ if(e.closest('.hero')) requestAnimationFrame(function(){e.classList.add('in')}); else io.observe(e); });
   }
 
-  /* method: three acts, cinematic focus pull */
+  /* method: two parts, cinematic focus pull */
   (function(){
     var acts=[].slice.call(document.querySelectorAll('.acts .act'));
     if(!acts.length) return;
