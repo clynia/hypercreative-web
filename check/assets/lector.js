@@ -66,6 +66,11 @@
   }
 
   var encolar    = function (n) { return conTienda('readwrite', function (t) { return t.put(n); }); };
+  // Cada nota recuerda de que ejemplar es: los numeros de una edicion no valen
+  // en otra, asi que las de otro ejemplar se quedan en el movil y no suben.
+  var mias       = function (lista) {
+    return (lista || []).filter(function (n) { return estado.lector && n.copia === estado.lector.copia; });
+  };
   var desencolar = function (u) { return conTienda('readwrite', function (t) { return t.delete(u); }); };
   var pendientes = function () { return conTienda('readonly', function (t) { return t.getAll(); }); };
 
@@ -94,7 +99,7 @@
     if (vaciando) { return Promise.resolve(); }
     vaciando = true;
     return pendientes().then(function (lista) {
-      return (lista || []).reduce(function (cadena, nota) {
+      return mias(lista).reduce(function (cadena, nota) {
         return cadena.then(function () {
           return subir(nota).then(function (r) {
             if (r && r.ok) { return desencolar(nota.uuid); }
@@ -109,7 +114,7 @@
 
   function pintarCola() {
     return pendientes().then(function (lista) {
-      var n = (lista || []).length;
+      var n = mias(lista).length;
       var caja = $('cola');
       caja.hidden = n === 0;
       caja.textContent = n === 1 ? '1 nota esperando a que haya red'
@@ -122,6 +127,7 @@
   function guardarNota(datos) {
     var nota = {
       uuid: uuid(),
+      copia: estado.lector ? estado.lector.copia : '',
       versiculo: datos.versiculo === undefined ? null : datos.versiculo,
       tipo: datos.tipo,
       texto: datos.texto || '',
@@ -203,8 +209,8 @@
       $('destinoVacio').hidden = false;
       return;
     }
-    $('capitulo').textContent = 'Capitulo ' + v.cap_num;
-    $('seccion').textContent = v.seccion || v.cap_titulo;
+    $('capitulo').textContent = v.cap_titulo;
+    $('seccion').textContent = v.seccion || '';
     $('extracto').textContent = v.extracto;
     $('destino').hidden = false;
     $('destinoVacio').hidden = true;
@@ -212,7 +218,7 @@
 
   function alEscribirNumero() {
     var n = soloDigitos($('numero'), 4);
-    $('destinoVacio').textContent = 'Teclea el numero del margen, junto al parrafo.';
+    $('destinoVacio').textContent = 'Teclea el número del margen, junto al párrafo.';
     clearTimeout(temporizador);
     if (n === '') {
       pintarDestino(null);
@@ -225,13 +231,13 @@
     var n = numeroActual();
     if (!n) {
       pintarDestino(null);
-      $('destinoVacio').textContent = 'Ese numero no existe. El libro llega hasta el ' + TOTAL + '.';
+      $('destinoVacio').textContent = 'Ese número no existe. El libro llega hasta el ' + TOTAL + '.';
       return;
     }
     api('versiculo&n=' + n).then(function (r) {
       if (!r.ok) {
         pintarDestino(null);
-        $('destinoVacio').textContent = 'Ese numero no existe. El libro llega hasta el ' + TOTAL + '.';
+        $('destinoVacio').textContent = 'Ese número no existe. El libro llega hasta el ' + TOTAL + '.';
         return;
       }
       pintarDestino(r.versiculo);
@@ -290,9 +296,9 @@
         reloj.textContent = '';
         limpiarLienzo(lienzo);
         estado.grabando = null;
-        pista('Manten pulsado y habla, o toca una vez para manos libres.');
+        pista('Mantén pulsado y habla, o toca una vez para manos libres.');
         if (duracion < 600) {
-          brindis('Muy corta. Manten pulsado mientras hablas.');
+          brindis('Muy corta. Mantén pulsado mientras hablas.');
           return;
         }
         alTerminar(new Blob(trozos, { type: mime || 'audio/webm' }), duracion);
@@ -326,8 +332,8 @@
       }
     }).catch(function () {
       estado.pararAlArrancar = false;
-      pista('Manten pulsado y habla, o toca una vez para manos libres.');
-      brindis('Necesito permiso para el microfono.');
+      pista('Mantén pulsado y habla, o toca una vez para manos libres.');
+      brindis('Necesito permiso para el micrófono.');
     });
   }
 
@@ -449,7 +455,7 @@
       if (!r.notas.length) {
         var vacio = document.createElement('li');
         vacio.className = 'cuerpo';
-        vacio.textContent = 'Todavia no has mandado ninguna.';
+        vacio.textContent = 'Todavía no has mandado ninguna.';
         lista.appendChild(vacio);
         return;
       }
@@ -500,14 +506,18 @@
       mostrar('cierre');
       return;
     }
+    abrirSala();
+    if (recienEntrado && !localStorage.getItem('hc-instrucciones')) {
+      $('modalInstrucciones').hidden = false;
+    }
+  }
+
+  function abrirSala() {
     mostrar('sala');
     dibujarRail();
     cargarNotas();
     cargarProgreso();
     vaciarCola();
-    if (recienEntrado && !localStorage.getItem('hc-instrucciones')) {
-      $('modalInstrucciones').hidden = false;
-    }
   }
 
   function terminar() {
@@ -527,7 +537,7 @@
     $('sinNumero').addEventListener('click', function () {
       limpiarNumero();
       $('numero').blur();
-      brindis('La proxima nota ira sin numero');
+      brindis('La próxima nota irá sin número');
     });
 
     conectarBoton($('grabar'), $('onda'), $('reloj'), function (blob, duracion) {
@@ -538,6 +548,7 @@
     });
 
     $('terminarSinNota').addEventListener('click', terminar);
+    $('otraNota').addEventListener('click', abrirSala);
 
     $('prefieroEscribir').addEventListener('click', function () {
       $('escribir').hidden = false;
@@ -587,7 +598,7 @@
     } else {
       mostrar('puerta');
       if (!TOKEN) {
-        $('avisoPin').textContent = 'Escanea el codigo de tu ejemplar para empezar.';
+        $('avisoPin').textContent = 'Escanea el código de tu ejemplar para empezar.';
         $('avisoPin').hidden = false;
       } else {
         setTimeout(function () { $('clave').focus(); }, 250);

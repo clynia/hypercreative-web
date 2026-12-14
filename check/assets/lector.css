@@ -201,9 +201,9 @@ body {
   font-size: 11px;
   color: var(--mudo);
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 2px 8px;
 }
-.ubicacion b { white-space: nowrap; }
 .ubicacion span { font-family: var(--ui); }
 .extracto {
   margin: 0;

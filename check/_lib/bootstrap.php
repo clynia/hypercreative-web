@@ -117,7 +117,11 @@ function ip_cliente(): string
 
 function firmar(string $carga): string
 {
-    return hash_hmac('sha256', $carga, ajuste('secreto'));
+    $secreto = ajuste('secreto');
+    if ($secreto === '') {
+        json_error('Todavía no está listo.', 503);   // nunca firmar con clave vacia
+    }
+    return hash_hmac('sha256', $carga, $secreto);
 }
 
 /** Aviso al movil. Nunca puede tumbar la peticion de un lector. */

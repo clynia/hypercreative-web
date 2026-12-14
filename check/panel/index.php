@@ -5,9 +5,9 @@ require __DIR__ . '/../_lib/auth.php';
 if (!instalado()) {
     http_response_code(503);
     header('Content-Type: text/html; charset=utf-8');
-    exit('<!doctype html><meta charset="utf-8"><title>Todavia no</title>'
+    exit('<!doctype html><meta charset="utf-8"><title>Todavía no</title>'
        . '<body style="font:16px/1.6 system-ui;max-width:32em;margin:18vh auto;padding:0 22px;color:#56554E">'
-       . '<p>Aqui todavia no hay nada. Vuelve cuando te llegue tu ejemplar.</p>');
+       . '<p>Aquí todavía no hay nada. Vuelve cuando te llegue tu ejemplar.</p>');
 }
 
 $abierto = panel_abierto();
@@ -18,7 +18,7 @@ $abierto = panel_abierto();
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Revision del manuscrito</title>
+<title>Revisión del manuscrito</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
@@ -109,7 +109,7 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
 
 <div class="puerta" id="puerta" hidden>
   <div class="marca"><span>Hypercreative</span><i class="punto"></i></div>
-  <h1>Revision del manuscrito</h1>
+  <h1>Revisión del manuscrito</h1>
   <input type="password" id="clave" placeholder="Clave del panel" autocomplete="current-password">
   <button class="accion" id="entrar" type="button">Entrar</button>
   <p class="tenue" id="errorPanel" hidden></p>
@@ -120,7 +120,7 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
   <header class="cabecera">
     <div>
       <div class="marca"><span>Hypercreative</span><i class="punto"></i></div>
-      <h1>Revision del manuscrito</h1>
+      <h1>Revisión del manuscrito</h1>
       <p class="tenue" id="subtitulo"></p>
     </div>
     <div class="cifras" id="cifras"></div>
@@ -128,8 +128,8 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
 
   <section class="tarjeta">
     <div>
-      <h2>La linea del libro</h2>
-      <p class="tenue">Cada nota no es un punto, es una mancha que pesa mas hacia atras: quien se pierde lo dice tarde, casi nunca pronto. Donde se acumulan hay zona. Donde no hay nada, tampoco hay lectura.</p>
+      <h2>La línea del libro</h2>
+      <p class="tenue">Cada nota no es un punto, es una mancha que pesa más hacia atrás: quien se pierde lo dice tarde, casi nunca pronto. Donde se acumulan hay zona. Donde no hay nada, tampoco hay lectura.</p>
     </div>
     <canvas id="linea"></canvas>
     <div class="leyenda" id="leyenda"></div>
@@ -137,13 +137,13 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
 
   <section class="tarjeta">
     <h2>Zonas calientes</h2>
-    <p class="tenue">Ordenadas por cuanta gente distinta las toca, no por quien las toca. El consenso manda sobre el peso.</p>
+    <p class="tenue">Ordenadas por cuánta gente distinta las toca, no por quién las toca. El consenso manda sobre el peso.</p>
     <div class="zonas" id="zonas"></div>
   </section>
 
   <section class="tarjeta">
-    <h2>Quien lee</h2>
-    <p class="tenue">Pulsa una ficha para ajustar su perfil, su lente y lo que sabe de cada dimension. El lector no ve nada de esto.</p>
+    <h2>Quién lee</h2>
+    <p class="tenue">Pulsa una ficha para ajustar su perfil, su lente y lo que sabe de cada dimensión. El lector no ve nada de esto.</p>
     <div class="lectores" id="lectores"></div>
   </section>
 
@@ -170,17 +170,17 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
       <input type="text" id="fNombre" placeholder="Nombre y apellido">
     </div>
     <div class="campo">
-      <label for="fPerfil">Quien es, en una linea</label>
-      <input type="text" id="fPerfil" placeholder="Editora de mesa, veinte anos en no ficcion">
+      <label for="fPerfil">Quién es, en una línea</label>
+      <input type="text" id="fPerfil" placeholder="Editora de mesa, veinte años en no ficción">
     </div>
     <div class="campo">
       <label for="fLente">La lente que le pides</label>
-      <input type="text" id="fLente" placeholder="Leelo como economista, no me arregles las comas">
+      <input type="text" id="fLente" placeholder="Léelo como economista, no me arregles las comas">
     </div>
     <div class="campo">
-      <label>Lo que sabe de cada dimension, de 0 a 3</label>
+      <label>Lo que sabe de cada dimensión, de 0 a 3</label>
       <div class="pesos" id="fPesos"></div>
-      <p class="nota-regla">En claridad el peso se ignora a proposito: el que se pierde es el lector real, no el experto.</p>
+      <p class="nota-regla">En claridad el peso se ignora a propósito: el que se pierde es el lector real, no el experto.</p>
     </div>
     <div class="campo">
       <label for="fEstado">Estado</label>
@@ -210,7 +210,7 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
 
   var NOMBRES = {
     estructura: 'Estructura y ritmo', claridad: 'Claridad', rigor: 'Rigor de datos',
-    voz: 'Voz y estilo', utilidad: 'Utilidad practica', erratas: 'Erratas y lengua'
+    voz: 'Voz y estilo', utilidad: 'Utilidad práctica', erratas: 'Erratas y lengua'
   };
 
   function api(a, cuerpo) {
@@ -249,7 +249,7 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
       ctx.fillStyle = oscuro ? (k % 2 ? '#1C1C18' : '#181814') : (k % 2 ? '#FFFFFF' : '#F1EFEA');
       ctx.fillRect(x0, 0, x1 - x0, base);
       ctx.fillStyle = oscuro ? '#4A483F' : '#B8B6AE';
-      if (x1 - x0 > 15) { ctx.fillText(cap.cap_num, x0 + 3, base + 13); }
+      if (x1 - x0 > 15) { ctx.fillText(((/^Hábito (\d+)/.exec(cap.cap_titulo) || [])[1] || ''), x0 + 3, base + 13); }
     });
 
     ctx.beginPath();
@@ -307,7 +307,7 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
     var caja = $('zonas');
     caja.innerHTML = '';
     if (!D.calor.zonas.length) {
-      caja.innerHTML = '<p class="tenue">Todavia no hay notas suficientes para dibujar una zona.</p>';
+      caja.innerHTML = '<p class="tenue">Todavía no hay notas suficientes para dibujar una zona.</p>';
       return;
     }
     var maxPico = Math.max.apply(null, D.calor.zonas.map(function (z) { return z.pico; })) || 1;
@@ -320,7 +320,7 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
       var cita = ((pico && pico.texto) || '').slice(0, 190);
       b.innerHTML =
         '<div class="rango">' + z.desde + ' a ' + z.hasta + '</div>' +
-        '<div class="quien">Capitulo ' + z.capitulo + ', ' + escapar(z.titulo) + '. ' +
+        '<div class="quien">' + escapar(z.titulo) + '. ' +
           z.lectores + (z.lectores === 1 ? ' lector' : ' lectores') + '</div>' +
         '<div class="termometro"><i style="width:' + Math.round(z.pico / maxPico * 100) + '%"></i></div>' +
         '<p>' + escapar(cita) + (cita.length >= 190 ? '...' : '') + '</p>';
@@ -350,7 +350,7 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
       b.innerHTML =
         '<div class="fila"><span class="nombre"><i class="gota" style="background:' + e.color + '"></i>' +
           escapar(e.nombre) + '</span>' + pastilla + '</div>' +
-        '<div class="perfil">' + escapar(e.perfil || 'Sin perfil todavia') + '</div>' +
+        '<div class="perfil">' + escapar(e.perfil || 'Sin perfil todavía') + '</div>' +
         '<div class="barra"><i style="width:' + avance + '%;background:' + e.color + '"></i></div>' +
         '<div class="sello">ejemplar ' + e.numero + ' . hasta el ' + (e.tope || 0) + ' de ' + D.estado.total + '</div>';
       b.addEventListener('click', function () { abrirFicha(e); });
@@ -435,7 +435,7 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
           '</div>' +
           '<div class="quien"><i class="gota" style="background:' + n.color + '"></i>' +
             '<div>' + escapar(n.nombre) + '<br><span class="sello">' +
-            (n.cap_num ? 'capitulo ' + n.cap_num : 'sin numero') + '</span></div></div>';
+            (n.cap_titulo ? escapar(n.cap_titulo) : 'sin número') + '</span></div></div>';
         caja.appendChild(d);
       });
     });
@@ -451,8 +451,8 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
     return api('estado').then(function (e) {
       if (!e.ok) { throw new Error('sesion'); }
       D.estado = e;
-      $('subtitulo').textContent = 'De Creativo a Hipercreativo. ' + e.total + ' versiculos, ' +
-        e.capitulos.length + ' capitulos.';
+      $('subtitulo').textContent = 'De Creativo a Hipercreativo. ' + e.total + ' párrafos, ' +
+        e.capitulos.length + ' capítulos.';
       var sel = $('filtroLector');
       sel.innerHTML = '<option value="">Todos los lectores</option>';
       e.ejemplares.forEach(function (x) {
@@ -500,7 +500,7 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
   });
   $('clave').addEventListener('keydown', function (e) { if (e.key === 'Enter') { $('entrar').click(); } });
   $('nuevaClave').addEventListener('click', function () {
-    if (!confirm('La clave actual dejara de funcionar. Seguro?')) { return; }
+    if (!confirm('La clave actual dejará de funcionar. ¿Seguro?')) { return; }
     api('nueva_clave', { id: D.ficha.id }).then(function (r) {
       if (!r.ok) { return; }
       var enlace = location.origin + '/check/?e=' + r.token;
@@ -508,7 +508,7 @@ button.plano{background:none;color:var(--suave);text-decoration:underline;text-u
       caja.hidden = false;
       caja.innerHTML = 'Ejemplar ' + r.numero + '<br>' + escapar(enlace) +
         '<br>clave <b style="font-family:var(--dato);color:var(--rojo)">' + r.pin + '</b>' +
-        '<br>Apuntala ahora: no se vuelve a ensenar.';
+        '<br>Apúntala ahora: no se vuelve a enseñar.';
       cargarTodo();
     });
   });

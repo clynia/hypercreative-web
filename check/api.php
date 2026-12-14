@@ -14,6 +14,7 @@ function datos_lector(array $ej): array
     $t = (int)db()->query('SELECT COUNT(*) FROM versiculos')->fetchColumn();
     return [
         'nombre'    => $ej['nombre'],
+        'copia'     => substr(hash('sha256', (string)$ej['token']), 0, 12),
         'numero'    => (int)$ej['numero'],
         'estado'    => $ej['estado'],
         'total'     => $t,
@@ -54,7 +55,7 @@ switch ($accion) {
             json_error('Esa clave no es la de este ejemplar.', 403);
         }
         if ($ej['estado'] === 'suspendido') {
-            json_error('Este ejemplar esta desactivado.', 403);
+            json_error('Este ejemplar está desactivado.', 403);
         }
         anotar_intento($token, true);
         abrir_sesion_lector((int)$ej['id']);
@@ -125,7 +126,7 @@ switch ($accion) {
                 json_error('No se pudo guardar la nota.', 500);
             }
         } elseif ($texto === '') {
-            json_error('La nota esta vacia.');
+            json_error('La nota está vacía.');
         }
 
         db()->prepare(
@@ -169,7 +170,7 @@ switch ($accion) {
         registrar((int)$ej['id'], 'termina');
         $c = db()->prepare('SELECT COUNT(*) FROM notas WHERE ejemplar_id = ? AND descartada = 0');
         $c->execute([$ej['id']]);
-        avisar(sprintf('%s ha terminado la revision del manuscrito. %d notas.', $ej['nombre'], (int)$c->fetchColumn()));
+        avisar(sprintf('%s ha terminado la revisión del manuscrito. %d notas.', $ej['nombre'], (int)$c->fetchColumn()));
         json_salida(['ok' => true]);
 
     case 'progreso':

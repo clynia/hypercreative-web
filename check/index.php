@@ -7,9 +7,9 @@ require __DIR__ . '/_lib/auth.php';
 if (!instalado()) {
     http_response_code(503);
     header('Content-Type: text/html; charset=utf-8');
-    exit('<!doctype html><meta charset="utf-8"><title>Todavia no</title>'
+    exit('<!doctype html><meta charset="utf-8"><title>Todavía no</title>'
        . '<body style="font:16px/1.6 system-ui;max-width:32em;margin:18vh auto;padding:0 22px;color:#56554E">'
-       . '<p>Aqui todavia no hay nada. Vuelve cuando te llegue tu ejemplar.</p>');
+       . '<p>Aquí todavía no hay nada. Vuelve cuando te llegue tu ejemplar.</p>');
 }
 
 $token  = preg_replace('/[^a-zA-Z0-9]/', '', (string)($_GET['e'] ?? ''));
@@ -39,13 +39,13 @@ $totalVersiculos = (int)db()->query('SELECT COUNT(*) FROM versiculos')->fetchCol
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F7F6F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#13130F" media="(prefers-color-scheme: dark)">
-<title>De Creativo a Hipercreativo, lectura de revision</title>
+<title>De Creativo a Hipercreativo, lectura de revisión</title>
 <link rel="manifest" href="assets/manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icono-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="assets/lector.css?v=2">
+<link rel="stylesheet" href="assets/lector.css?v=3">
 </head>
 <body
   data-token="<?= htmlspecialchars($token, ENT_QUOTES) ?>"
@@ -56,12 +56,12 @@ $totalVersiculos = (int)db()->query('SELECT COUNT(*) FROM versiculos')->fetchCol
 <section id="puerta" class="pantalla" hidden>
   <div class="marca"><span>Hypercreative</span><i class="punto"></i></div>
   <h1 class="saluda">Hola<?= $primerNombre !== '' ? ', ' . htmlspecialchars($primerNombre, ENT_QUOTES) : '' ?>.</h1>
-  <p class="pie-puerta">Tu ejemplar lleva una clave de seis digitos impresa junto al codigo.</p>
+  <p class="pie-puerta">Tu ejemplar lleva una clave de seis dígitos impresa junto al código.</p>
   <input class="clave" id="clave" type="text" inputmode="numeric" pattern="[0-9]*"
          maxlength="6" placeholder="------" autocomplete="one-time-code"
-         enterkeyhint="go" aria-label="Clave de seis digitos">
+         enterkeyhint="go" aria-label="Clave de seis dígitos">
   <p class="aviso" id="avisoPin" role="alert" hidden></p>
-  <p class="confidencial">Este manuscrito no esta publicado. Te lo presto para que lo rompas, no para que lo compartas.</p>
+  <p class="confidencial">Este manuscrito no está publicado. Te lo presto para que lo rompas, no para que lo compartas.</p>
 </section>
 
 <section id="sala" class="pantalla" hidden>
@@ -75,12 +75,12 @@ $totalVersiculos = (int)db()->query('SELECT COUNT(*) FROM versiculos')->fetchCol
   <div class="numero-zona">
     <input class="numero" id="numero" type="text" inputmode="numeric" pattern="[0-9]*"
            maxlength="4" placeholder="000" enterkeyhint="done"
-           aria-label="Numero del versiculo">
+           aria-label="Número del párrafo">
     <div class="destino" id="destino" hidden>
       <p class="ubicacion"><b id="capitulo"></b><span id="seccion"></span></p>
       <p class="extracto" id="extracto"></p>
     </div>
-    <p class="destino-vacio" id="destinoVacio">Teclea el numero del margen, junto al parrafo.</p>
+    <p class="destino-vacio" id="destinoVacio">Teclea el número del margen, junto al párrafo.</p>
   </div>
 
   <div class="acciones">
@@ -89,10 +89,10 @@ $totalVersiculos = (int)db()->query('SELECT COUNT(*) FROM versiculos')->fetchCol
       <span class="disco"></span>
       <em class="reloj" id="reloj"></em>
     </button>
-    <p class="pista" id="pistaGrabar">Manten pulsado y habla, o toca una vez para manos libres.</p>
+    <p class="pista" id="pistaGrabar">Mantén pulsado y habla, o toca una vez para manos libres.</p>
     <div class="fila-menor">
       <button class="texto-boton" id="prefieroEscribir" type="button">Prefiero escribir</button>
-      <button class="texto-boton" id="sinNumero" type="button">Nota sin numero</button>
+      <button class="texto-boton" id="sinNumero" type="button">Nota sin número</button>
     </div>
   </div>
 
@@ -110,11 +110,11 @@ $totalVersiculos = (int)db()->query('SELECT COUNT(*) FROM versiculos')->fetchCol
 <section id="cierre" class="pantalla" hidden>
   <div class="marca"><span>Hypercreative</span><i class="punto"></i></div>
   <h1 class="saluda">Has llegado al final.</h1>
-  <p class="parrafo">Gracias de verdad. Queda una sola cosa, y es la que mas me sirve. Contestame en voz alta, como se lo contarias a un amigo.</p>
+  <p class="parrafo">Gracias de verdad. Queda una sola cosa, y es la que más me sirve. Contéstame en voz alta, como se lo contarías a un amigo.</p>
   <ol class="preguntas">
-    <li>Que te llevas.</li>
-    <li>Que te sobra.</li>
-    <li>A quien se lo darias.</li>
+    <li>Qué te llevas.</li>
+    <li>Qué te sobra.</li>
+    <li>A quién se lo darías.</li>
   </ol>
   <div class="acciones">
     <button class="grabar" id="grabarFin" type="button" aria-label="Grabar la nota final">
@@ -129,7 +129,8 @@ $totalVersiculos = (int)db()->query('SELECT COUNT(*) FROM versiculos')->fetchCol
 <section id="gracias" class="pantalla" hidden>
   <div class="marca"><span>Hypercreative</span><i class="punto"></i></div>
   <h1 class="saluda">Listo.</h1>
-  <p class="parrafo">Tus notas ya estan conmigo. Si se te ocurre algo mas, vuelve a escanear el codigo cuando quieras.</p>
+  <p class="parrafo">Tus notas ya están conmigo. Si se te ocurre algo más, vuelve a escanear el código cuando quieras.</p>
+  <button class="texto-boton" id="otraNota" type="button">Añadir otra nota</button>
 </section>
 
 <div class="cajon" id="cajon" hidden>
@@ -145,10 +146,10 @@ $totalVersiculos = (int)db()->query('SELECT COUNT(*) FROM versiculos')->fetchCol
 
 <div class="modal" id="modalInstrucciones" hidden>
   <div class="modal-caja">
-    <h2>Como va esto</h2>
-    <p>Mira el numero pequeno del margen, junto al parrafo del que quieras hablar. Teclealo aqui y habla.</p>
-    <p>Puedes ir y volver cuando quieras. Las notas se ordenan solas por el orden del libro, asi que si en el capitulo 10 te acuerdas de algo del 3, vuelve al 3 y mandala con su numero.</p>
-    <p>No hace falta ser exhaustivo. Vale mas una nota sincera que veinte educadas.</p>
+    <h2>Cómo va esto</h2>
+    <p>Mira el número pequeño del margen, junto al párrafo del que quieras hablar. Tecléalo aquí y habla.</p>
+    <p>Puedes ir y volver cuando quieras. Las notas se ordenan solas por el orden del libro, así que si a mitad del libro te acuerdas de algo del principio, vuelve atrás y mándala con su número.</p>
+    <p>No hace falta ser exhaustivo. Vale más una nota sincera que veinte educadas.</p>
     <p>Habla en vez de escribir siempre que puedas. En la voz se oye el tono, y el tono es la mitad de lo que necesito.</p>
     <button class="solido" id="entendido" type="button">Entendido</button>
   </div>
@@ -156,6 +157,6 @@ $totalVersiculos = (int)db()->query('SELECT COUNT(*) FROM versiculos')->fetchCol
 
 <div class="brindis" id="brindis" role="status" aria-live="polite"></div>
 
-<script src="assets/lector.js?v=2"></script>
+<script src="assets/lector.js?v=3"></script>
 </body>
 </html>
